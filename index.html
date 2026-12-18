@@ -90,7 +90,53 @@ document.getElementById('openLetter').addEventListener('click',function(){
  letter.classList.remove('hidden');
  letter.scrollIntoView({behavior:'smooth',block:'start'});
  this.textContent='চিঠি খুলে গেছে ❤️';
-});
+});// Special countdown lock for Shormi
+const unlockTime = new Date('2027-01-31T18:00:00Z').getTime();
+
+const lock = document.createElement('div');
+lock.id = 'loveCountdownLock';
+
+lock.style.cssText = `
+position:fixed; inset:0; z-index:99999;
+background:linear-gradient(145deg,#321127,#a83268);
+color:white; display:flex; flex-direction:column;
+justify-content:center; align-items:center;
+text-align:center; padding:24px;
+font-family:inherit;
+`;
+
+lock.innerHTML = `
+<div style="font-size:38px">💗 🔒 💗</div>
+<h2>একটি বিশেষ চিঠি তোমার জন্য, শর্মি!</h2>
+<p>আমাদের বিশেষ মুহূর্তের জন্য আর একটু অপেক্ষা করো।</p>
+<h3>চিঠি খুলবে ১ ফেব্রুয়ারি ২০২৭</h3>
+<p>রাত ১২:০০ টায় (বাংলাদেশ সময়)</p>
+<div id="loveTimer" style="font-size:25px;font-weight:bold;line-height:2"></div>
+<p>❤️ ভালোবাসা রইল — ফেরদৌস</p>
+`;
+
+document.body.appendChild(lock);
+
+function updateLoveTimer() {
+  const remaining = unlockTime - Date.now();
+
+  if (remaining <= 0) {
+    lock.remove();
+    return;
+  }
+
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById('loveTimer').textContent =
+    `${days} দিন : ${hours} ঘণ্টা : ${minutes} মিনিট : ${seconds} সেকেন্ড`;
+
+}
+
+updateLoveTimer();
+setInterval(updateLoveTimer, 1000);
 </script>
 </body>
 </html>
